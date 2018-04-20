@@ -1,7 +1,7 @@
 ## 3D Reconstruction using RTAB Maps with Intel RealSense D435 RGB-D Camera
  -Jacob Olson
 ## Introduction
-This wiki will walk through how to use RTAB Maps with an Intel Realsense D435 Camera to generate a 3D pointcloud of an environment.
+This wiki will walk through how to use RTAB-Map with an Intel RealSense D435 Camera to generate a 3D point cloud of an environment.
 
 ### RGB-D Cameras
 Let's start off with the obvious question. what is an RGB-D camera?
@@ -23,10 +23,19 @@ Notice the IR dots visible in the IR camera feed.
 
 Intel has released open source software to develop with this camera. We will be using their ROS package to use the camera in ROS, but more on that in a bit.
 
-First Let's do brief overview of RTAP Maps and how it works.
-### RTAB-Map
-RTAB Maps is a very powerful ROS Package made for 3D mapping and navigating with RGB-D Cameras. 
+First Let's do brief overview of RTAB-Map and how it works.
 
+### RTAB-Map
+RTAB-Map (Real-Time Appearence-Based Mapping) has a very powerful ROS Package made for 3D mapping and navigating with RGB-D Cameras. 
+It uses the depth images received from the camera to perform Graph SLAM, generating a dense color point cloud and odometry of the camera. It is also able to do loop closure real-time, using bag of words and sift feature detectors. 
+
+Some other things that really stood out to me is that it lets you pass in your own odometry, if you have a way of computing it that is more accurate, and you can also use your own laser scans to improve the quality of your maps. It also has some nice tools for post-processing the data to create an optimized point-cloud. RTAB-Map is also compatible with Octomaps, which is very convenient for 3D planning and meshing multiple maps more efficiently. There is a lot of other really good information on RTAB-Map available online. 
+
+here is a link to the RTAB-Map wiki. with some more in-depth explanations and references to the papers written about it [RTAP-Map WIki](http://introlab.github.io/rtabmap/)
+
+#Implementation
+## Installing ROS Packages
+First, install the realsense_camera package from source and its dependencies by following the instructions found here [realsense_camera2 github](https://github.com/intel-ros/realsense)
 
 
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=zHaMvKmhO04
