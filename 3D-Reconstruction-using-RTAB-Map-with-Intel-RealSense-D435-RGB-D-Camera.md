@@ -23,7 +23,7 @@ Notice the IR dots visible in the IR camera feed.
 
 Intel has released open source software to develop with this camera. We will be using their ROS package to use the camera in ROS, but more on that in a bit.
 
-First Let's do brief overview of RTAB-Map and how it works.
+First Let's do brief overview of what RTAB-Map is, and how it works.
 
 ### RTAB-Map
 RTAB-Map (Real-Time Appearence-Based Mapping) has a very powerful ROS Package made for 3D mapping and navigating with RGB-D Cameras. 
@@ -31,12 +31,33 @@ It uses the depth images received from the camera to perform Graph SLAM, generat
 
 Some other things that really stood out to me is that it lets you pass in your own odometry, if you have a way of computing it that is more accurate, and you can also use your own laser scans to improve the quality of your maps. It also has some nice tools for post-processing the data to create an optimized point-cloud. RTAB-Map is also compatible with Octomaps, which is very convenient for 3D planning and meshing multiple maps more efficiently. There is a lot of other really good information on RTAB-Map available online. 
 
-here is a link to the RTAB-Map wiki. with some more in-depth explanations and references to the papers written about it [RTAP-Map WIki](http://introlab.github.io/rtabmap/)
+here is a link to the RTAB-Map wiki. with some more in-depth explanations and references to the papers written about it [RTAP-Map Wiki](http://introlab.github.io/rtabmap/)
 
-#Implementation
-## Installing ROS Packages
-First, install the realsense_camera package from source and its dependencies by following the instructions found here [realsense_camera2 github](https://github.com/intel-ros/realsense)
+For this project we will implement RTAB-Map to generate a 3D point cloud of an area using only the Intel RealSense D435 Camera. We will not use any external odometry measurements or any external sensors. 
 
+## Implementation
+It will save a lot of trouble if you are already somewhat familiar with ROS (Robot Operating System). It is a very powerful open source platform for robotics. If you aren't familiar with it, I suggest doing the tutorials. you can find them here [ROS Tutorials](http://wiki.ros.org/ROS/Tutorials)
+
+### Installing ROS Packages and building your workspace
+Put the following packages in the same workspace
+
+First, install and build the realsense_camera package from source and its dependencies by following the instructions found here [realsense_camera2 github](https://github.com/intel-ros/realsense)
+
+Next, install and build the rtabmap_ros package from source, we will need to edit the launch files. The instructions here explain how to do this and install the required dependencies too. [rtabmap_ros install from source](https://github.com/introlab/rtabmap_ros). for now, we won't worry about the optional dependencies (SIFT/SURF, g20, and GTSAM). they can be useful, but are not necessary for this to work. 
+
+We will also use the depthimage_to_laserscan package so download this one too [depthimage_to_laserscan](https://github.com/ros-perception/depthimage_to_laserscan) and put in in the same workspace as realsense_camera and rtabmap_ros.
+
+once you have these installed, make sure your workspace will still build and dont forget to source the workspace.
+
+### Changing the launch files.
+We are going to make a few changes to the launch files to get everything in the right format and make sure all of the subscribers and publishers are talking to eachother correctly. 
+
+First we will look at the rs_rgbd.launch file found in "YOUR_WORKSPACE/src/realsense/realsense_ros_camera/launch/"
+
+open that up in a text editor and add the following lines
+
+
+#TODO continue here
 
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=zHaMvKmhO04
 " target="_blank"><img src="http://img.youtube.com/vi/zHaMvKmhO04/0.jpg" 
