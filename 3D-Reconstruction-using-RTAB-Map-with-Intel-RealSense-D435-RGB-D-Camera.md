@@ -52,9 +52,9 @@ once you have these installed, make sure your workspace will still build and don
 ### Changing the launch files.
 We are going to make a few changes to the launch files to get everything in the right format and make sure all of the subscribers and publishers are talking to eachother correctly. 
 
-First we will look at the rs_rgbd.launch file found in "YOUR_WORKSPACE/src/realsense/realsense_ros_camera/launch/"
+First, replace the rs_rgbd.launch file found in "YOUR_WORKSPACE/src/realsense/realsense_ros_camera/launch/" with the one in the repository.
 
-open that up in a text editor and add the following lines
+The changes made to that are to output the correct 
 
 
 #TODO continue here
