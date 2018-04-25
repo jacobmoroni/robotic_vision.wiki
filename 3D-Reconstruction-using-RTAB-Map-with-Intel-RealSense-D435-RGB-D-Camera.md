@@ -30,6 +30,7 @@ RTAB-Map uses the depth images received from the camera to perform Graph-Based S
 Some other aspects of the ROS package that are noteworthy is that it lets you pass in your own odometry topic rather than generating one if you have a way of computing it more accurately. You can also use your own 2D or 3D laser scans to improve the quality of your maps if desired. RTAB-Map is also integrated with some nice tools for post-processing the data to create an optimized 3D point-cloud. RTAB-Map is also compatible with various data structures such as Octomaps and Voxels, which are much better than pointclouds for 3D planning and meshing multiple maps more efficiently. There is other really good information about RTAB-Map available online both from the creators and others that have used it. 
 
 Here is a link to the [RTAB-Map Wiki](http://introlab.github.io/rtabmap/) with some more in-depth explanations and references to the papers written explaining the inner workings of RTAB-Map. 
+
 Here is a link to an [RTAB-Map Forum](http://official-rtab-map-forum.67519.x6.nabble.com/) with really good troubleshooting questions and answers.
 
 For this project we will implement RTAB-Map to generate a 3D point cloud of an environment using only the Intel RealSense D435 Camera. We will not use any external odometry measurements or any external sensors. 
@@ -84,9 +85,13 @@ To use this GUI, you need to move the rtabmap_gui.ini file from the repository i
 
 ### Mapping and Cleaning up Point Cloud
 Now you are ready to map. To get everything running, first launch the camera node with
+
 **roslaunch realsense_ros_camera rs_rgbd.launch**
+
 then launch RTAB-Map with 
+
 **roslaunch rtabmap_ros rtabmap.launch**
+
 There are a lot of settings you can tweak in RTAB-Map to get different results. Refer to the documentation for these settings and troubleshooting. Using the rtabmap_gui.ini file that I provided has the settings that I used already selected. 
 
 The RTAB-Map GUI is very intuitive to use when creating your map. I have a couple pointers that will help improve the quality of the map.
